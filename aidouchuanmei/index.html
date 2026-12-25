@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爱豆传媒mV_短视频内容创作平台_数字内容制作服务</title>
+<meta name="description" content="爱豆传媒mV是面向品牌与创作者的内容制作平台，提供短视频策划、拍摄制作、多平台分发与数据运营服务。">
+<meta name="keywords" content="爱豆传媒mV,短视频制作,内容创作平台,数字内容运营,品牌短视频">
+<meta property="og:title" content="爱豆传媒mV_短视频内容创作平台_数字内容制作服务">
+<meta property="og:description" content="爱豆传媒mV连接创意与传播，为品牌提供短视频内容策划、拍摄制作与全链路分发运营。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231b3a6b'/><text x='16' y='22' font-size='14' text-anchor='middle' fill='%23ffd166' font-family='Arial'>mV</text></svg>">
+<style>
+:root{
+  --brand:#1b3a6b;
+  --brand-2:#2f6fb3;
+  --accent:#e8a117;
+  --accent-soft:#fdf3dd;
+  --ink:#132035;
+  --ink-2:#3c4d66;
+  --muted:#65758c;
+  --line:#dfe6f0;
+  --surface:#ffffff;
+  --bg:#f4f7fb;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(19,32,53,.08);
+  --shadow-h:0 14px 40px rgba(19,32,53,.16);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;letter-spacing:.01em}
+h2{font-size:1.7rem}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--brand);letter-spacing:.02em}
+.logo .mark{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#ffd166;font-size:.82rem;font-weight:800;flex:0 0 auto;
+}
+.logo:hover{text-decoration:none}
+.nav-toggle{
+  display:none;background:transparent;border:1px solid var(--line);border-radius:10px;
+  padding:.4rem .6rem;font-size:1.1rem;color:var(--brand);cursor:pointer;line-height:1;
+}
+nav.menu ul{list-style:none;display:flex;gap:.25rem;margin:0;padding:0}
+nav.menu a{
+  display:block;padding:.45rem .8rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;transition:background .2s,color .2s;
+}
+nav.menu a:hover,nav.menu a:focus-visible{background:var(--accent-soft);color:var(--brand);text-decoration:none}
+nav.menu a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(circle at 82% 12%,rgba(232,161,23,.22),transparent 45%),
+    linear-gradient(160deg,#17325c 0%,#1b3a6b 42%,#2f6fb3 100%);
+  color:#eef4fc;padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.8rem,7vw,4.6rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -55% 55%;height:120%;
+  background:radial-gradient(circle,rgba(255,255,255,.10),transparent 62%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.85rem,4.4vw,2.9rem);color:#fff;margin-bottom:.5em}
+.hero h1 span{color:#ffd166}
+.hero .lead{font-size:1.05rem;color:#cfdff5;max-width:34em}
+.hero .eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);
+  padding:.3rem .8rem;border-radius:999px;color:#ffd7a0;margin-bottom:1.1rem;font-weight:700;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.35rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+  font-family:inherit;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#2a1c00;box-shadow:0 8px 22px rgba(232,161,23,.36)}
+.btn-primary:hover{background:#f5b237}
+.btn-ghost{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-line{background:#fff;color:var(--brand);border-color:var(--line)}
+.hero-art{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.22)}
+.hero-art img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:14px;bottom:14px;background:rgba(10,20,36,.7);color:#fff;
+  padding:.4rem .8rem;border-radius:10px;font-size:.8rem;backdrop-filter:blur(6px);
+}
+
+/* section base */
+section{padding:clamp(2.6rem,6vw,4.4rem) 0}
+.section-head{max-width:44em;margin-bottom:2rem}
+.section-head .kicker{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;
+  color:var(--brand-2);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head p{color:var(--muted);margin:0}
+.alt{background:var(--surface)}
+
+/* cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-h);border-color:#c7d7ec}
+.card h3{margin-bottom:.5rem;color:var(--brand)}
+.card p{color:var(--ink-2);font-size:.94rem;margin:0}
+.card .ico{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  background:var(--accent-soft);color:#a06a00;font-size:1.2rem;margin-bottom:.9rem;font-weight:800;
+}
+
+/* feature rows */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.feature.reverse .feature-media{order:2}
+.feature-media{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.feature-media img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.feature-list{list-style:none;padding:0;margin:1.1rem 0 0}
+.feature-list li{position:relative;padding-left:1.6rem;margin-bottom:.6rem;color:var(--ink-2);font-size:.95rem}
+.feature-list li::before{
+  content:"✓";position:absolute;left:0;color:#1d8a63;font-weight:800;
+}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.42rem 1rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.search-row input{
+  flex:1 1 240px;padding:.62rem .95rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.94rem;font-family:inherit;color:var(--ink);background:#fff;
+}
+.search-row input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(47,111,179,.15)}
+.result-count{font-size:.86rem;color:var(--muted);margin-bottom:1rem}
+.proj-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.proj-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-h)}
+.proj-card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.proj-body{padding:1.1rem 1.2rem 1.3rem;flex:1;display:flex;flex-direction:column}
+.proj-tag{
+  align-self:flex-start;background:var(--accent-soft);color:#8a5c00;font-size:.74rem;
+  font-weight:800;padding:.18rem .62rem;border-radius:999px;margin-bottom:.6rem;
+}
+.proj-body h3{font-size:1.02rem;margin-bottom:.4rem;color:var(--brand)}
+.proj-body p{font-size:.9rem;color:var(--muted);margin-bottom:1rem;flex:1}
+.proj-actions{display:flex;gap:.5rem;align-items:center;border-top:1px dashed var(--line);padding-top:.8rem}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.32rem .7rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:.2s;font-weight:600;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand)}
+.act.liked{background:#fdeaea;border-color:#e58a8a;color:#b32626}
+.act.saved{background:#e7f2ff;border-color:#8fbaea;color:#1b5fa8}
+.empty{grid-column:1/-1;text-align:center;padding:2.4rem 1rem;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat{
+  background:linear-gradient(160deg,#fff,#f0f6ff);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;text-align:center;
+}
+.stat strong{display:block;font-size:1.75rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.86rem;color:var(--muted)}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.15rem;font-size:.98rem;
+  font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:#f7fafd}
+.faq-q .sign{color:var(--brand-2);font-size:1.15rem;transition:transform .25s;flex:0 0 auto}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.15rem}
+.faq-item.open .faq-a{padding-bottom:1rem}
+.faq-a p{margin:0;color:var(--ink-2);font-size:.92rem}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(135deg,#1b3a6b,#2f6fb3);color:#e9f2fd;border-radius:20px;
+  padding:clamp(1.8rem,5vw,3rem);display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem;align-items:center;
+}
+.cta-band h2{color:#fff;margin-bottom:.4rem}
+.cta-band p{color:#cadcf5;margin:0}
+.cta-actions{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:flex-end}
+
+/* footer */
+footer.site{background:#12233c;color:#b9cae0;padding:2.6rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;font-size:.96rem;margin:0 0 .8rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:.45rem;font-size:.9rem}
+footer a{color:#b9cae0}
+footer a:hover{color:#ffd166}
+.footer-brand p{font-size:.9rem;color:#93a8c4;max-width:26em}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;font-size:.82rem;color:#8598b3;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* misc */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:#12233c;color:#fff;padding:.68rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(27,58,107,.4);opacity:0;pointer-events:none;transition:.28s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2)}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .feature{grid-template-columns:1fr;gap:1.5rem}
+  .feature.reverse .feature-media{order:0}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .cta-actions{justify-content:flex-start}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  nav.menu{
+    position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.6rem 1.25rem 1rem;
+  }
+  nav.menu.open{display:block}
+  nav.menu ul{flex-direction:column;gap:.15rem}
+  nav.menu a{padding:.7rem .8rem}
+  h2{font-size:1.42rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="爱豆传媒mV 首页">
+      <span class="mark" aria-hidden="true">mV</span>
+      <span>爱豆传媒mV</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryMenu" aria-label="展开导航菜单">☰</button>
+    <nav class="menu" id="primaryMenu" aria-label="主导航">
+      <ul>
+        <li><a href="#about" class="active">关于平台</a></li>
+        <li><a href="#services">服务能力</a></li>
+        <li><a href="#works">精选项目</a></li>
+        <li><a href="#insight">行业洞察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">合作联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">内容为核 · 传播为翼</span>
+        <h1><span>爱豆传媒mV</span>：让每一支短视频都值得被看见</h1>
+        <p class="lead">爱豆传媒mV 是一家专注于短视频内容生产与数字传播的创作平台。我们以策划、拍摄、剪辑、分发、复盘为主线，帮助品牌与创作者把好创意变成稳定的内容资产。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#works">浏览精选项目</a>
+          <button class="btn btn-ghost" id="copyLinkBtn" type="button">复制页面链接</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=70"
+             alt="爱豆传媒mV 创作团队在摄影棚内进行短视频拍摄设备调试"
+             loading="eager" width="1000" height="750">
+        <span class="hero-badge">拍摄现场 · 内容制作</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">About · 平台定位</span>
+        <h2>爱豆传媒mV 是谁</h2>
+        <p>我们把内容创作当作一门可以拆解、可以衡量、可以持续优化的工作方法，而不是一次性的灵感运气。</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:2rem">
+        <div>
+          <p>爱豆传媒mV 起步于一支由导演、编导、摄影师和数据分析师组成的小型创作团队。随着服务对象从本地商户扩展到连锁品牌、文旅机构与消费品公司，我们逐渐形成了一套完整的内容生产流程：需求洞察、脚本共创、现场执行、后期包装、多平台分发、数据复盘。</p>
+          <p>与只交付成片的传统模式不同，爱豆传媒mV 更关注内容上线之后的真实表现。我们会把完播率、互动率、搜索词变化等指标回灌到下一轮策划里，让每一条短视频都成为品牌认知的一部分，而不是孤立投放的素材。</p>
+        </div>
+        <ul class="feature-list">
+          <li>自建小型摄影棚与移动拍摄组，支持棚拍与外景同步调度</li>
+          <li>编导、摄影、剪辑、投放四位一体的项目制协作</li>
+          <li>内容库按主题、场景、人群标签分类管理，便于复用</li>
+          <li>每季度输出行业内容趋势观察与选题建议</li>
+          <li>交付节奏透明，项目节点与素材版本全程可查</li>
+        </ul>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>1,200+</strong><span>累计交付短视频成片</span></div>
+        <div class="stat"><strong>160+</strong><span>合作品牌与机构</span></div>
+        <div class="stat"><strong>18</strong><span>覆盖城市与拍摄基地</span></div>
+        <div class="stat"><strong>4.8/5</strong><span>项目满意度评分</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Services · 服务能力</span>
+        <h2>从创意洞察到内容分发的一站式支持</h2>
+        <p>爱豆传媒mV 的服务围绕“内容生产”与“内容运营”两条主线展开，可根据预算与周期灵活组合。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">策</div>
+          <h3>内容策划与选题</h3>
+          <p>结合品牌调性与平台趋势，输出可执行的选题清单与分镜脚本，让创意在开机之前就具备落地逻辑。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">拍</div>
+          <h3>短视频拍摄制作</h3>
+          <p>棚拍、外景、人物访谈、产品特写均可承接，配备灯光与收音方案，保障画面与声音的完成度。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">剪</div>
+          <h3>后期包装与调色</h3>
+          <p>节奏剪辑、字幕包装、配乐音效、基础调色一体化处理，并适配竖屏与横屏多版本输出。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">发</div>
+          <h3>多平台分发运营</h3>
+          <p>依据平台特性拆解标题、封面与话题标签，制定发布节奏，让同一批内容在不同渠道获得合理曝光。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">析</div>
+          <h3>数据复盘与优化</h3>
+          <p>以完播、互动、转化等指标为基础，形成周期性复盘报告，明确下一阶段的内容改进方向。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">库</div>
+          <h3>内容资产沉淀</h3>
+          <p>将成片、素材、字幕与封面统一归档，建立可检索的品牌内容库，降低长期重复生产的成本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE -->
+  <section class="alt">
+    <div class="wrap feature">
+      <div class="feature-media">
+        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1000&q=70"
+             alt="爱豆传媒mV 后期剪辑工位上的多屏时间线与调色界面"
+             loading="lazy" width="1000" height="625">
+      </div>
+      <div>
+        <span class="kicker" style="color:var(--brand-2);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase">Workflow · 方法论</span>
+        <h2>一套可复用的内容工作流</h2>
+        <p>爱豆传媒mV 在长期项目里沉淀出一套稳定的协作节奏。每个项目开始时先确认目标与人群，再进入脚本打磨，避免“先拍再想”的反复返工。</p>
+        <p>拍摄环节按分镜执行，同时保留一定的即兴空间，用来捕捉真实自然的表达。后期阶段由编导与剪辑共同把关节奏，确保前三秒的信息密度足够支撑完播。</p>
+        <ul class="feature-list">
+          <li>需求澄清会 → 选题方向确认 → 脚本定稿</li>
+          <li>场地勘察与器材清单 → 拍摄执行 → 素材初筛</li>
+          <li>粗剪 → 精剪 → 包装调色 → 多版本导出</li>
+          <li>上线后 7 天与 30 天两次数据回看</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Works · 精选项目</span>
+        <h2>内容案例与主题筛选</h2>
+        <p>使用标签或关键词快速定位你关心的内容方向，所有项目均由爱豆传媒mV 团队独立完成。</p>
+      </div>
+
+      <div class="search-row">
+        <label for="searchInput" style="position:absolute;left:-9999px">搜索项目</label>
+        <input id="searchInput" type="search" placeholder="输入关键词，如：美食、文旅、品牌" autocomplete="off">
+        <button class="btn btn-line" id="resetFilter" type="button">重置筛选</button>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="项目标签筛选">
+        <button class="chip active" type="button" data-tag="全部">全部</button>
+        <button class="chip" type="button" data-tag="美食">美食</button>
+        <button class="chip" type="button" data-tag="文旅">文旅</button>
+        <button class="chip" type="button" data-tag="品牌">品牌</button>
+        <button class="chip" type="button" data-tag="人物">人物</button>
+      </div>
+
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+
+      <div class="grid-3" id="workGrid">
+        <article class="proj-card" data-tag="美食" data-title="深夜食堂系列 街边烟火气短视频">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=70" alt="爱豆传媒mV 拍摄的街边小吃摊美食短视频画面" loading="lazy" width="800" height="450">
+          <div class="proj-body">
+            <span class="proj-tag">美食</span>
+            <h3>深夜食堂系列：街边烟火气</h3>
+            <p>以摊位灯光与锅气为视觉线索，用近景特写串联起食客故事，单集时长控制在 45 秒内。</p>
+            <div class="proj-actions">
+              <button class="act like" type="button" data-base="128">👍 128</button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" data-tag="文旅" data-title="古镇慢生活 文旅宣传短视频">
+          <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=70" alt="爱豆传媒mV 为古镇文旅项目拍摄的青石板街巷短视频" loading="lazy" width="800" height="450">
+          <div class="proj-body">
+            <span class="proj-tag">文旅</span>
+            <h3>古镇慢生活：文旅形象片</h3>
+            <p>清晨薄雾与石板街巷构成叙事主线，用慢镜头与自然环境音呈现目的地的松弛感。</p>
+            <div class="proj-actions">
+              <button class="act like" type="button" data-base="96">👍 96</button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" data-tag="品牌" data-title="新茶饮品牌 产品特写短视频">
+          <img src="https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=800&q=70" alt="爱豆传媒mV 为新茶饮品牌拍摄的饮品产品特写短视频" loading="lazy" width="800" height="450">
+          <div class="proj-body">
+            <span class="proj-tag">品牌</span>
+            <h3>新茶饮品牌：产品特写系列</h3>
+            <p>以倾倒、冰块碰撞与杯壁冷凝水为记忆点，突出原料新鲜度，适配竖屏信息流场景。</p>
+            <div class="proj-actions">
+              <button class="act like" type="button" data-base="211">👍 211</button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" data-tag="人物" data-title="手艺人访谈 人物纪录短视频">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=70" alt="爱豆传媒mV 拍摄的手工艺人工作室访谈短视频场景" loading="lazy" width="800" height="450">
+          <div class="proj-body">
+            <span class="proj-tag">人物</span>
+            <h3>手艺人访谈：一双手的坚持</h3>
+            <p>以工作室的自然光为主，采用轻记录式拍摄，保留人物讲述时的停顿与呼吸感。</p>
+            <div class="proj-actions">
+              <button class="act like" type="button" data-base="74">👍 74</button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" data-tag="品牌" data-title="运动装备品牌 场景化短视频">
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=70" alt="爱豆传媒mV 拍摄的运动装备品牌晨跑场景短视频" loading="lazy" width="800" height="450">
+          <div class="proj-body">
+            <span class="proj-tag">品牌</span>
+            <h3>运动装备：晨跑场景片</h3>
+            <p>跟拍加摇臂的组合镜头，强调鞋底落地的节奏感，全片以环境声与配乐交替推进。</p>
+            <div class="proj-actions">
+              <button class="act like" type="button" data-base="163">👍 163</button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" data-tag="美食" data-title="烘焙工坊 制作过程短视频">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=70" alt="爱豆传媒mV 拍摄的烘焙工坊面团制作过程短视频画面" loading="lazy" width="800" height="450">
+          <div class="proj-body">
+            <span class="proj-tag">美食</span>
+            <h3>烘焙工坊：制作过程全记录</h3>
+            <p>固定机位与延时结合，把面团发酵到出炉的完整过程压缩在 60 秒内，节奏明快。</p>
+            <div class="proj-actions">
+              <button class="act like" type="button" data-base="187">👍 187</button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHT -->
+  <section id="insight" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Insight · 行业洞察</span>
+        <h2>我们观察到的内容趋势</h2>
+        <p>以下观点来自爱豆传媒mV 项目组在 2026 年度整理的经验记录，供内容规划时参考。</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>真实感正在取代精致感</h3>
+          <p>用户对过度包装的画面敏感度提高，带有人物真实反应和自然光的镜头更容易获得停留。策划时可以适度减少摆拍，增加现场抓拍的比例。</p>
+        </article>
+        <article class="card">
+          <h3>前三秒的信息密度决定完播</h3>
+          <p>开场直接给出结果、冲突或明确问题，比循序渐进的铺垫更能留住观众。爱豆传媒mV 在剪辑阶段会把开场重组作为固定动作。</p>
+        </article>
+        <article class="card">
+          <h3>系列化内容优于单条爆款</h3>
+          <p>固定栏目和视觉识别能积累观众预期，长期更有利于账号成长。建议按季度规划主题，让单条内容服务于整体叙事。</p>
+        </article>
+        <article class="card">
+          <h3>素材复用成为成本关键</h3>
+          <p>一次拍摄同步产出竖屏、横屏与图文版，可以显著摊薄单条内容的制作成本。前期分镜时就把多平台适配考虑进去。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ · 常见问题</span>
+        <h2>关于合作，你可能想知道</h2>
+        <p>点击问题即可展开查看说明。</p>
+      </div>
+
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>爱豆传媒mV 的项目周期通常多久？</span>
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>单条短视频从选题确认到成片交付，通常需要 7 至 12 个工作日；系列化项目会按批次排期，首批一般不超过 3 周。紧急需求可以在需求确认阶段协商加急方案。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>是否支持从策划阶段就参与合作？</span>
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>支持。我们更建议在策划阶段介入，这样可以一起梳理内容目标、目标人群与平台差异，避免脚本与投放需求脱节。若已有脚本，也可以只承接拍摄与后期。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>拍摄素材的版权和使用范围如何约定？</span>
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>原始素材与成片的版权归属在合同中明确约定，常见模式是成片归品牌方使用，原始素材由双方共享。涉及演员、音乐、字体等第三方授权的内容，会在交付清单中逐项标注。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>超过预算范围的项目如何评估？</span>
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>我们会先拆分出脚本、拍摄、后期、运营四个模块的报价参考区间，再依据实际优先级做取舍。常规做法是先保证内容质量最关键的部分，其余模块分阶段推进。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>聊聊你的下一条内容</h2>
+          <p>告诉我们方向、周期和预算区间，爱豆传媒mV 会给出可执行的内容建议与排期方案。</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-primary" id="shareBtn" type="button">分享给同事</button>
+          <a class="btn btn-ghost" href="mailto:hello@aidoumv.example">发送邮件</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>爱豆传媒mV</h4>
+        <p>以内容为核心的短视频创作平台，为品牌与创作者提供策划、拍摄、制作与分发的一体化服务。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#about">关于平台</a></li>
+          <li><a href="#services">服务能力</a></li>
+          <li><a href="#works">精选项目</a></li>
+          <li><a href="#insight">行业洞察</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容方向</h4>
+        <ul>
+          <li><a href="#works">美食短视频</a></li>
+          <li><a href="#works">文旅宣传片</a></li>
+          <li><a href="#works">品牌内容</a></li>
+          <li><a href="#works">人物访谈</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系方式</h4>
+        <ul>
+          <li>邮箱：hello@aidoumv.example</li>
+          <li>工作日：09:30 – 18:30</li>
+          <li>合作咨询请通过邮件说明需求</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 爱豆传媒mV · 内容制作与数字传播平台</span>
+      <span>本站内容为展示示例，数据与案例仅用于页面说明</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"爱豆传媒mV",
+  "alternateName":"爱豆传媒mV 短视频内容创作平台",
+  "url":"https://www.aidoumv.example/",
+  "description":"爱豆传媒mV 是面向品牌与创作者的内容制作平台，提供短视频策划、拍摄制作、多平台分发与数据运营服务。",
+  "foundingDate":"2019",
+  "areaServed":"中国大陆",
+  "sameAs":["https://www.aidoumv.example/"],
+  "contactPoint":{
+    "@type":"ContactPoint",
+    "contactType":"合作咨询",
+    "email":"hello@aidoumv.example",
+    "availableLanguage":["zh-CN"]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"爱豆传媒mV",
+  "url":"https://www.aidoumv.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.aidoumv.example/#works?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- mobile nav ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var menu = document.getElementById('primaryMenu');
+  navToggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      menu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* ---------- nav active on scroll ---------- */
+  var navLinks = Array.prototype.slice.call(menu.querySelectorAll('a[href^="#"]'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function updateActive(){
+    var pos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(s){ if(s.offsetTop <= pos) current = s; });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  /* ---------- copy link ---------- */
+  var copyBtn = document.getElementById('copyLinkBtn');
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); resolve(); }
+      catch(err){ reject(err); }
+      document.body.removeChild(ta);
+    });
+  }
+  copyBtn.addEventListener('click', function(){
+    copyText(window.location.href).then(function(){
+      showToast('页面链接已复制到剪贴板');
+    }).catch(function(){
+      showToast('复制失败，请手动复制地址栏链接');
+    });
+  });
+
+  /* ---------- share ---------- */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var data = {
+      title: document.title,
+      text: '推荐你看看爱豆传媒mV 的短视频内容创作服务',
+      url: window.location.href
+    };
+    if(navigator.share){
+      navigator.share(data).then(function(){
+        showToast('已打开分享面板');
+      }).catch(function(){});
+    }else{
+      copyText(window.location.href).then(function(){
+        showToast('当前浏览器不支持直接分享，链接已复制');
+      }).catch(function(){
+        showToast('请手动复制地址栏链接进行分享');
+      });
+    }
+  });
+
+  /* ---------- filter + search ---------- */
+  var grid = document.getElementById('workGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.proj-card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filters .chip'));
+  var searchInput = document.getElementById('searchInput');
+  var resultCount = document.getElementById('resultCount');
+  var resetBtn = document.getElementById('resetFilter');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tagOk = (activeTag === '全部') || (card.dataset.tag === activeTag);
+      var text = (card.dataset.title + ' ' + card.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var ok = tagOk && kwOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    var empty = grid.querySelector('.empty');
+    if(shown === 0){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = '没有找到匹配的项目，换个关键词或标签试试。';
+        grid.appendChild(empty);
+      }
+    }else if(empty){
+      grid.removeChild(empty);
+    }
+    resultCount.textContent = '当前显示 ' + shown + ' / ' + cards.length + ' 个项目';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeTag = chip.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+  resetBtn.addEventListener('click', function(){
+    searchInput.value = '';
+    activeTag = '全部';
+    chips.forEach(function(c){ c.classList.toggle('active', c.dataset.tag === '全部'); });
+    applyFilter();
+    showToast('已重置筛选条件');
+  });
+  applyFilter();
+
+  /* ---------- like / save ---------- */
+  grid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like');
+    if(likeBtn){
+      var base = parseInt(likeBtn.dataset.base, 10);
+      var liked = likeBtn.classList.toggle('liked');
+      likeBtn.textContent = '👍 ' + (liked ? base + 1 : base);
+      showToast(liked ? '已点赞该内容' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.save');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏列表' : '已取消收藏');
+    }
+  });
+
+  /* ---------- FAQ ---------- */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        other.querySelector('.faq-a').style.maxHeight = '0px';
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ---------- back to top ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
